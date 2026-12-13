@@ -12,7 +12,6 @@ def main():
     import tkinter as tk
     from tkinter import ttk
     import serial,serial.tools.list_ports
-    import sounddevice as sd
     from audio_input import listen
     root=tk.Tk();root.title('BinaryLED AI — Gazebo Harmonic' if a.gazebo else 'BinaryLED AI — Türkçe sesli giriş');root.geometry('800x700')
     q=queue.Queue();state={'serial':None,'number':None,'pending':None,'busy':False}
@@ -50,7 +49,9 @@ def main():
     ttk.Button(box,text='Gönder' if a.gazebo else 'Yazılı girişi çözümle',command=typed).pack(anchor='w')
     if a.gazebo:entry.bind('<Return>',lambda _:typed())
     devices=[]
-    try:devices=[(i,d['name']+' / '+sd.query_hostapis(d['hostapi'])['name']) for i,d in enumerate(sd.query_devices()) if d['max_input_channels']>0 and 'realtek' in d['name'].lower() and sd.query_hostapis(d['hostapi'])['name']=='Windows WASAPI']
+    try:
+        from capture_native import realtek_wasapi_devices
+        devices=[(i,d['name']+' / Windows WASAPI') for i,d in realtek_wasapi_devices()]
     except Exception as ex:info.set('Mikrofon listelenemedi: '+str(ex))
     mic=ttk.Combobox(box,state='readonly',values=['Dahili Realtek WASAPI (varsayılan)']+[f'{i}: {name}' for i,name in devices]);mic.current(0);mic.pack(fill='x',pady=8)
     level=tk.DoubleVar(value=0);level_text=tk.StringVar(value='Mikrofon seviyesi: kayıt sırasında ölçülür')
@@ -60,14 +61,14 @@ def main():
         stop_recording.clear()
         clear();state['busy']=True;record_button.config(state='disabled');info.set('Vosk yükleniyor; DİNLENİYOR mesajını bekleyin.')
         stop_button.config(state='normal')
-        index=mic.current();device=None if index==0 else devices[index-1][0]
         def worker():
             try:
-                raw=listen(device=device,on_ready=lambda:q.put(('info','DİNLENİYOR — tek sayı söyleyin. En çok 6 saniye.')),on_level=lambda db:q.put(('level',db)),stop_event=stop_recording)
+                raw=listen(on_ready=lambda:q.put(('info','DİNLENİYOR — tek sayı söyleyin. En çok 6 saniye.')),on_level=lambda db:q.put(('level',db)),stop_event=stop_recording)
                 q.put(('recognized',raw))
             except Exception as ex:q.put(('error',str(ex)))
             finally:q.put(('record_done',None))
-        threading.Thread(target=worker,daemon=True).start()
+        # Let the capture context close PortAudio even after the window closes.
+        threading.Thread(target=worker).start()
     def stop():
         stop_recording.set();stop_button.config(state='disabled');info.set('Dinleme durduruluyor; alınan ses çözümleniyor.')
     mic_row=ttk.Frame(box);mic_row.pack(anchor='w')
