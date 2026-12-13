@@ -18,7 +18,26 @@ def parse_number(text):
     if words or n==0 or n>255:raise ValueError('Geçersiz veya belirsiz sayı ifadesi.')
     return n
 
-def select_recognition(result,threshold=0.80):
+def is_aligned_suffix(words, alternative):
+    """Check whether the alternative only omits one well supported prefix word."""
+    if len(words)<2 or words[0].get('conf',0)<0.90:
+        return False
+    suffix=alternative.get('result',[])
+    if len(suffix)!=len(words)-1:
+        return False
+    if ' '.join(word.get('word','') for word in suffix)!=alternative.get('text',''):
+        return False
+    for primary,other in zip(words[1:],suffix):
+        if primary.get('word')!=other.get('word'):
+            return False
+        for bound in ('start','end'):
+            if bound not in primary or bound not in other:
+                return False
+            if abs(primary[bound]-other[bound])>0.06:
+                return False
+    return True
+
+def select_recognition(result,threshold=0.80,ignore_omitted_prefix=False):
     if result.get('audio_error'):raise ValueError(result['audio_error'])
     alts=result.get('alternatives',[result]);top=result if 'text' in result else (alts[0] if alts else {})
     text=top.get('text','');number=parse_number(text)
@@ -30,5 +49,9 @@ def select_recognition(result,threshold=0.80):
         if top.get('confidence',0)-alt.get('confidence',0)<5:
             try:other=parse_number(alt.get('text',''))
             except ValueError:continue
-            if other!=number:raise ValueError('Birden fazla olası sayı duyuldu; gönderilmedi.')
+            if other!=number:
+                if (ignore_omitted_prefix and alts[0].get('text')==text
+                        and is_aligned_suffix(words,alt)):
+                    continue
+                raise ValueError('Birden fazla olası sayı duyuldu; gönderilmedi.')
     return text,number

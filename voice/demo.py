@@ -14,7 +14,7 @@ def main():
     import serial,serial.tools.list_ports
     from audio_input import listen
     root=tk.Tk();root.title('BinaryLED AI — Gazebo Harmonic' if a.gazebo else 'BinaryLED AI — Türkçe sesli giriş');root.geometry('800x700')
-    q=queue.Queue();state={'serial':None,'number':None,'pending':None,'busy':False}
+    q=queue.Queue();state={'serial':None,'number':None,'pending':None,'busy':False,'auto_sent':None}
     stop_recording=threading.Event()
     transcript=tk.StringVar(value='Henüz konuşma alınmadı.');number=tk.StringVar(value='—');status=tk.StringVar(value='Bağlantı yok — Wokwi için yalnızca ondalık sayıyı kopyalayın.')
     no_reply='— (Gazebo yanıtı yok)' if a.gazebo else '— (firmware yanıtı yok)'
@@ -41,7 +41,7 @@ def main():
     def typed():
         if state['busy'] or state['pending'] is not None:
             info.set('Devam eden işlemin bitmesini bekleyin.');return
-        clear()
+        clear();state['auto_sent']=None
         try:
             candidate(entry.get(),parse_number(entry.get()))
             if a.gazebo:send()
@@ -55,15 +55,17 @@ def main():
     def record():
         if state['busy'] or state['pending'] is not None:return
         stop_recording.clear();mic_api.set('Dahili Realtek (otomatik)')
-        clear();state['busy']=True;record_button.config(state='disabled');info.set('Vosk yükleniyor; DİNLENİYOR mesajını bekleyin.')
+        clear();state['auto_sent']=None;transcript.set('Konuşma bekleniyor.');state['busy']=True;record_button.config(state='disabled');info.set('Vosk yükleniyor; DİNLENİYOR mesajını bekleyin.')
         stop_button.config(state='normal')
+        if a.gazebo:
+            status.set('Ses kaydı alınıyor; Gazebo önceki gösterimde.')
         def worker():
             try:
                 raw=listen(on_ready=lambda:q.put(('info','DİNLENİYOR — tek sayı söyleyin. En çok 6 saniye.')),on_level=lambda db:q.put(('level',db)),stop_event=stop_recording,
-                           on_device=lambda api:q.put(('mic_api',api)))
-                q.put(('recognized',raw))
-            except Exception as ex:q.put(('error',str(ex)))
-            finally:q.put(('record_done',None))
+                           on_device=lambda api:q.put(('mic_api',api)),end_on_silence=a.gazebo)
+                q.put(('record_done',(raw,None)))
+            except Exception as ex:
+                q.put(('record_done',(None,str(ex))))
         # Let the capture context close PortAudio even after the window closes.
         threading.Thread(target=worker).start()
     def stop():
@@ -107,14 +109,20 @@ def main():
         except Exception as ex:status.set('Bağlantı hatası: '+str(ex))
     if not a.gazebo:
         ttk.Button(row,text='USB bağlan',command=connect).pack(side='left');ttk.Button(row,text='Ayır',command=disconnect).pack(side='left')
-    def send():
+    def send(automatic=False):
         if state['busy'] or state['pending'] is not None:
             info.set('Devam eden işlemin bitmesini bekleyin.');return
         if a.gazebo:
             try:n=parse_number(correction.get())
             except ValueError as ex:info.set(str(ex));return
+            if n==state['auto_sent']:
+                info.set('Bu kayıt otomatik olarak gönderildi. Yeni bir kayıt başlatabilir veya sayıyı düzeltebilirsiniz.')
+                return
+            if automatic:
+                state['auto_sent']=n
+                status.set('Tanınan sayı Gazebo’ya otomatik gönderiliyor.')
             state['number']=n;number.set(str(n));correction.set(str(n))
-            ticket=(n,time.monotonic());state['pending']=ticket;binary.set('— (Gazebo yanıtı bekleniyor)')
+            ticket=(n,time.monotonic(),automatic);state['pending']=ticket;binary.set('— (Gazebo yanıtı bekleniyor)')
             def infer():
                 try:
                     process=subprocess.run(demo_cmd+['show',str(n)],capture_output=True,text=True,check=True,
@@ -144,18 +152,29 @@ def main():
             if kind=='info':info.set(value)
             elif kind=='mic_api':mic_api.set('Dahili Realtek / '+value)
             elif kind=='level':level.set(max(0,min(60,value+60)));level_text.set(f'Mikrofon RMS: {value:.1f} dBFS'+(' — çok düşük' if value < -50 else ''))
-            elif kind=='error':clear();info.set(value)
             elif kind=='record_done':
+                if not state['busy']:
+                    continue
                 state['busy']=False;record_button.config(state='normal');stop_button.config(state='disabled')
-            elif kind=='recognized':
+                value,error=value
+                if error is not None:
+                    clear();transcript.set('Kayıt çözümlenemedi.');info.set(error)
+                    if a.gazebo:
+                        status.set('Kayıt hatası. Gazebo önceki gösterimde.')
+                    continue
                 transcript.set(value.get('text','') or '(sessizlik)')
-                try:text,n=select_recognition(value);candidate(text,n)
+                try:
+                    text,n=select_recognition(value,ignore_omitted_prefix=a.gazebo);candidate(text,n)
+                    if a.gazebo:
+                        send(automatic=True)
                 except ValueError as ex:
                     clear()
                     try:
-                        n=parse_number(value.get('text',''));correction.set(str(n));number.set(str(n)+' (belirsiz, onaylanmadı)')
+                        n=parse_number(value.get('text',''));correction.set(str(n));number.set(str(n)+' (manuel onay gerekli)')
                     except ValueError:pass
                     hint=' Sayı alanını kontrol edip gönderin veya yeniden kaydedin.' if a.gazebo else ' Yeniden kaydedin veya manuel düzeltmeyi onaylayın.'
+                    if a.gazebo:
+                        status.set('Otomatik gönderim yapılmadı. Gazebo önceki gösterimde.')
                     info.set(str(ex)+hint)
             elif kind=='serial_error':
                 if value[0] is state['serial']:disconnect();info.set(value[1])
@@ -164,8 +183,14 @@ def main():
                 if ticket!=state['pending']:continue
                 state['pending']=None
                 if isinstance(result,dict) and result.get('number')==ticket[0] and result.get('oled_verified') and result.get('bits')==result.get('led_readback'):
-                    binary.set(result['bits']);status.set('Gazebo: LED ve OLED güncellendi.');info.set('Gerçek C++ INT8 inference: '+str(result['inference_us'])+' µs')
-                else:binary.set(no_reply);status.set('Gazebo yanıtı doğrulanamadı.');info.set(str(result))
+                    binary.set(result['bits'])
+                    status.set(f'Gazebo: {ticket[0]} otomatik gönderildi; LED ve OLED doğrulandı.' if ticket[2]
+                               else f'Gazebo: {ticket[0]} gönderildi; LED ve OLED doğrulandı.')
+                    info.set('Gerçek C++ INT8 inference: '+str(result['inference_us'])+' µs')
+                else:
+                    if ticket[2]:
+                        state['auto_sent']=None
+                    binary.set(no_reply);status.set('Gazebo yanıtı doğrulanamadı.');info.set(str(result))
             elif kind=='serial':
                 s,line=value
                 if s is not state['serial']:continue
@@ -175,6 +200,8 @@ def main():
                     binary.set(match[2]+' — gerçek USB firmware yanıtı');state['pending']=None
                 elif line.startswith('ERR'):binary.set('— (firmware hata bildirdi)');state['pending']=None
         if state['pending'] and time.monotonic()-state['pending'][1]>(16 if a.gazebo else 10):
+            if a.gazebo and state['pending'][2]:
+                state['auto_sent']=None
             state['pending']=None;binary.set('— (yanıt zaman aşımı)')
         root.after(100,poll)
     def close():

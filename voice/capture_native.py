@@ -89,7 +89,7 @@ def resample(samples,source,target=16000):
     return out
 def wav(path,pcm,rate,channels):
     with wave.open(str(path),'wb') as f:f.setnchannels(channels);f.setsampwidth(2);f.setframerate(rate);f.writeframes(pcm)
-def listen_native(seconds=6,device=None,on_ready=None,on_level=None,save_path=None,stop_event=None,on_device=None):
+def listen_native(seconds=6,device=None,on_ready=None,on_level=None,save_path=None,stop_event=None,on_device=None,end_on_silence=False):
     from audio_input import recognizer,decode_pcm
     recognizer(16000)
     if stop_event is not None and stop_event.is_set():
@@ -105,12 +105,30 @@ def listen_native(seconds=6,device=None,on_ready=None,on_level=None,save_path=No
         if on_device:on_device(sd.query_hostapis(info['hostapi'])['name'])
         if on_ready:on_ready()
         deadline=time.monotonic()+seconds;chunks=[]
+        voiced_seconds=0.0
+        quiet_seconds=0.0
         while time.monotonic()<deadline and (stop_event is None or not stop_event.is_set()):
             try:
-                data=q.get(timeout=.2);chunks.append(data)
-                if on_level:
-                    v=array.array('f',data);on_level(max(stats(v[c::channels])['rms_dbfs'] for c in range(channels)))
-            except queue.Empty:pass
+                data=q.get(timeout=.2)
+            except queue.Empty:
+                continue
+            chunks.append(data)
+            if not (on_level or end_on_silence):
+                continue
+            samples=array.array('f',data)
+            level=max(stats(samples[c::channels])['rms_dbfs'] for c in range(channels))
+            if on_level:
+                on_level(level)
+            if end_on_silence:
+                duration=len(samples)/(rate*channels)
+                if level>=-40:
+                    voiced_seconds+=duration
+                    quiet_seconds=0.0
+                else:
+                    quiet_seconds+=duration
+                # Preserve brief pauses within compound Turkish numbers.
+                if voiced_seconds>=0.12 and quiet_seconds>=0.9:
+                    break
     while not q.empty():chunks.append(q.get_nowait())
     if not chunks:
         raise ValueError('Ses alınmadı. Dinlemeyi yeniden başlatın.')

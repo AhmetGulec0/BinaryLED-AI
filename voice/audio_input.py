@@ -45,11 +45,12 @@ def audio_thread_com():
         if result in (0,1):
             ole32.CoUninitialize()
 
-def listen(seconds=6,device=None,on_ready=None,on_level=None,save_path=None,stop_event=None,on_device=None):
+def listen(seconds=6,device=None,on_ready=None,on_level=None,save_path=None,stop_event=None,on_device=None,end_on_silence=False):
     # PortAudio first loads on the recording thread, after COM initialization.
     with audio_thread_com():
         from capture_native import listen_native
-        return listen_native(seconds,device,on_ready,on_level,save_path,stop_event=stop_event,on_device=on_device)
+        return listen_native(seconds,device,on_ready,on_level,save_path,stop_event=stop_event,on_device=on_device,
+                             end_on_silence=end_on_silence)
 
 def recognize_wav(path):
     with wave.open(str(path),'rb') as f:
