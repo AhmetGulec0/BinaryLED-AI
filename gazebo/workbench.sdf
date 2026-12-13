@@ -1,0 +1,4285 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="binaryled_bench">
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <scene>
+      <ambient>.72 .76 .82 1</ambient>
+      <background>.085 .11 .15 1</background>
+      <shadows>false</shadows>
+    </scene>
+    <light name="work_light" type="directional">
+      <diffuse>.95 .98 1 1</diffuse>
+      <direction>.2 .2 -1</direction>
+    </light>
+    <gui>
+      <plugin name="3D View" filename="MinimalScene">
+        <engine>ogre2</engine>
+        <scene>scene</scene>
+        <camera_pose>0 -1.36 2.15 0 1.03 1.5707963</camera_pose>
+        <gz-gui>
+          <property key="showTitleBar" type="bool">false</property>
+        </gz-gui>
+      </plugin>
+      <plugin name="Scene Manager" filename="GzSceneManager" />
+      <plugin name="View Control" filename="InteractiveViewControl" />
+    </gui>
+    <model name="electronics_workbench">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="body">
+        <visual name="table_top">
+          <pose>0 0 -0.05 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.12 1.38 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.13 .19 .24 1</ambient>
+            <diffuse>.13 .19 .24 1</diffuse>
+          </material>
+        </visual>
+        <visual name="led_strip">
+          <pose>0 0.2 0.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.8 0.4 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.06 .09 .12 1</ambient>
+            <diffuse>.06 .09 .12 1</diffuse>
+          </material>
+        </visual>
+        <visual name="LED_128_socket">
+          <pose>-0.76 0.29 0.027 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.056</radius>
+              <length>0.026</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.23 .27 .30 1</ambient>
+            <diffuse>.23 .27 .30 1</diffuse>
+          </material>
+        </visual>
+        <visual name="LED_128_lens_off">
+          <pose>-0.76 0.29 0.095 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.04</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>.18 .15 .055 1</ambient>
+            <diffuse>.18 .15 .055 1</diffuse>
+          </material>
+        </visual>
+        <visual name="lead_128">
+          <pose>-0.76 0.091 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 0.14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.58 .66 .70 1</ambient>
+            <diffuse>.58 .66 .70 1</diffuse>
+          </material>
+        </visual>
+        <visual name="330ohm_128">
+          <pose>-0.76 0.086 0.036 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.065 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.64 .45 .24 1</ambient>
+            <diffuse>.64 .45 .24 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_0_0">
+          <pose>-0.76 0.106 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.92 .40 .13 1</ambient>
+            <diffuse>.92 .40 .13 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_0_1">
+          <pose>-0.76 0.088 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.92 .40 .13 1</ambient>
+            <diffuse>.92 .40 .13 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_0_2">
+          <pose>-0.76 0.07 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .15 .09 1</ambient>
+            <diffuse>.29 .15 .09 1</diffuse>
+          </material>
+        </visual>
+        <visual name="LED_64_socket">
+          <pose>-0.542 0.29 0.027 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.056</radius>
+              <length>0.026</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.23 .27 .30 1</ambient>
+            <diffuse>.23 .27 .30 1</diffuse>
+          </material>
+        </visual>
+        <visual name="LED_64_lens_off">
+          <pose>-0.542 0.29 0.095 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.04</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>.18 .15 .055 1</ambient>
+            <diffuse>.18 .15 .055 1</diffuse>
+          </material>
+        </visual>
+        <visual name="lead_64">
+          <pose>-0.542 0.091 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 0.14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.58 .66 .70 1</ambient>
+            <diffuse>.58 .66 .70 1</diffuse>
+          </material>
+        </visual>
+        <visual name="330ohm_64">
+          <pose>-0.542 0.086 0.036 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.065 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.64 .45 .24 1</ambient>
+            <diffuse>.64 .45 .24 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_1_0">
+          <pose>-0.542 0.106 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.92 .40 .13 1</ambient>
+            <diffuse>.92 .40 .13 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_1_1">
+          <pose>-0.542 0.088 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.92 .40 .13 1</ambient>
+            <diffuse>.92 .40 .13 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_1_2">
+          <pose>-0.542 0.07 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .15 .09 1</ambient>
+            <diffuse>.29 .15 .09 1</diffuse>
+          </material>
+        </visual>
+        <visual name="LED_32_socket">
+          <pose>-0.324 0.29 0.027 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.056</radius>
+              <length>0.026</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.23 .27 .30 1</ambient>
+            <diffuse>.23 .27 .30 1</diffuse>
+          </material>
+        </visual>
+        <visual name="LED_32_lens_off">
+          <pose>-0.324 0.29 0.095 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.04</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>.18 .15 .055 1</ambient>
+            <diffuse>.18 .15 .055 1</diffuse>
+          </material>
+        </visual>
+        <visual name="lead_32">
+          <pose>-0.324 0.091 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 0.14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.58 .66 .70 1</ambient>
+            <diffuse>.58 .66 .70 1</diffuse>
+          </material>
+        </visual>
+        <visual name="330ohm_32">
+          <pose>-0.324 0.086 0.036 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.065 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.64 .45 .24 1</ambient>
+            <diffuse>.64 .45 .24 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_2_0">
+          <pose>-0.324 0.106 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.92 .40 .13 1</ambient>
+            <diffuse>.92 .40 .13 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_2_1">
+          <pose>-0.324 0.088 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.92 .40 .13 1</ambient>
+            <diffuse>.92 .40 .13 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_2_2">
+          <pose>-0.324 0.07 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .15 .09 1</ambient>
+            <diffuse>.29 .15 .09 1</diffuse>
+          </material>
+        </visual>
+        <visual name="LED_16_socket">
+          <pose>-0.10599999999999998 0.29 0.027 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.056</radius>
+              <length>0.026</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.23 .27 .30 1</ambient>
+            <diffuse>.23 .27 .30 1</diffuse>
+          </material>
+        </visual>
+        <visual name="LED_16_lens_off">
+          <pose>-0.10599999999999998 0.29 0.095 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.04</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>.18 .15 .055 1</ambient>
+            <diffuse>.18 .15 .055 1</diffuse>
+          </material>
+        </visual>
+        <visual name="lead_16">
+          <pose>-0.10599999999999998 0.091 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 0.14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.58 .66 .70 1</ambient>
+            <diffuse>.58 .66 .70 1</diffuse>
+          </material>
+        </visual>
+        <visual name="330ohm_16">
+          <pose>-0.10599999999999998 0.086 0.036 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.065 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.64 .45 .24 1</ambient>
+            <diffuse>.64 .45 .24 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_3_0">
+          <pose>-0.10599999999999998 0.106 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.92 .40 .13 1</ambient>
+            <diffuse>.92 .40 .13 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_3_1">
+          <pose>-0.10599999999999998 0.088 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.92 .40 .13 1</ambient>
+            <diffuse>.92 .40 .13 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_3_2">
+          <pose>-0.10599999999999998 0.07 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .15 .09 1</ambient>
+            <diffuse>.29 .15 .09 1</diffuse>
+          </material>
+        </visual>
+        <visual name="LED_8_socket">
+          <pose>0.11199999999999999 0.29 0.027 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.056</radius>
+              <length>0.026</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.23 .27 .30 1</ambient>
+            <diffuse>.23 .27 .30 1</diffuse>
+          </material>
+        </visual>
+        <visual name="LED_8_lens_off">
+          <pose>0.11199999999999999 0.29 0.095 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.04</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>.18 .15 .055 1</ambient>
+            <diffuse>.18 .15 .055 1</diffuse>
+          </material>
+        </visual>
+        <visual name="lead_8">
+          <pose>0.11199999999999999 0.091 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 0.14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.58 .66 .70 1</ambient>
+            <diffuse>.58 .66 .70 1</diffuse>
+          </material>
+        </visual>
+        <visual name="330ohm_8">
+          <pose>0.11199999999999999 0.086 0.036 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.065 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.64 .45 .24 1</ambient>
+            <diffuse>.64 .45 .24 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_4_0">
+          <pose>0.11199999999999999 0.106 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.92 .40 .13 1</ambient>
+            <diffuse>.92 .40 .13 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_4_1">
+          <pose>0.11199999999999999 0.088 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.92 .40 .13 1</ambient>
+            <diffuse>.92 .40 .13 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_4_2">
+          <pose>0.11199999999999999 0.07 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .15 .09 1</ambient>
+            <diffuse>.29 .15 .09 1</diffuse>
+          </material>
+        </visual>
+        <visual name="LED_4_socket">
+          <pose>0.33000000000000007 0.29 0.027 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.056</radius>
+              <length>0.026</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.23 .27 .30 1</ambient>
+            <diffuse>.23 .27 .30 1</diffuse>
+          </material>
+        </visual>
+        <visual name="LED_4_lens_off">
+          <pose>0.33000000000000007 0.29 0.095 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.04</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>.18 .15 .055 1</ambient>
+            <diffuse>.18 .15 .055 1</diffuse>
+          </material>
+        </visual>
+        <visual name="lead_4">
+          <pose>0.33000000000000007 0.091 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 0.14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.58 .66 .70 1</ambient>
+            <diffuse>.58 .66 .70 1</diffuse>
+          </material>
+        </visual>
+        <visual name="330ohm_4">
+          <pose>0.33000000000000007 0.086 0.036 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.065 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.64 .45 .24 1</ambient>
+            <diffuse>.64 .45 .24 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_5_0">
+          <pose>0.33000000000000007 0.106 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.92 .40 .13 1</ambient>
+            <diffuse>.92 .40 .13 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_5_1">
+          <pose>0.33000000000000007 0.088 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.92 .40 .13 1</ambient>
+            <diffuse>.92 .40 .13 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_5_2">
+          <pose>0.33000000000000007 0.07 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .15 .09 1</ambient>
+            <diffuse>.29 .15 .09 1</diffuse>
+          </material>
+        </visual>
+        <visual name="LED_2_socket">
+          <pose>0.548 0.29 0.027 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.056</radius>
+              <length>0.026</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.23 .27 .30 1</ambient>
+            <diffuse>.23 .27 .30 1</diffuse>
+          </material>
+        </visual>
+        <visual name="LED_2_lens_off">
+          <pose>0.548 0.29 0.095 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.04</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>.18 .15 .055 1</ambient>
+            <diffuse>.18 .15 .055 1</diffuse>
+          </material>
+        </visual>
+        <visual name="lead_2">
+          <pose>0.548 0.091 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 0.14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.58 .66 .70 1</ambient>
+            <diffuse>.58 .66 .70 1</diffuse>
+          </material>
+        </visual>
+        <visual name="330ohm_2">
+          <pose>0.548 0.086 0.036 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.065 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.64 .45 .24 1</ambient>
+            <diffuse>.64 .45 .24 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_6_0">
+          <pose>0.548 0.106 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.92 .40 .13 1</ambient>
+            <diffuse>.92 .40 .13 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_6_1">
+          <pose>0.548 0.088 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.92 .40 .13 1</ambient>
+            <diffuse>.92 .40 .13 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_6_2">
+          <pose>0.548 0.07 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .15 .09 1</ambient>
+            <diffuse>.29 .15 .09 1</diffuse>
+          </material>
+        </visual>
+        <visual name="LED_1_socket">
+          <pose>0.766 0.29 0.027 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.056</radius>
+              <length>0.026</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.23 .27 .30 1</ambient>
+            <diffuse>.23 .27 .30 1</diffuse>
+          </material>
+        </visual>
+        <visual name="LED_1_lens_off">
+          <pose>0.766 0.29 0.095 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.04</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>.18 .15 .055 1</ambient>
+            <diffuse>.18 .15 .055 1</diffuse>
+          </material>
+        </visual>
+        <visual name="lead_1">
+          <pose>0.766 0.091 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 0.14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.58 .66 .70 1</ambient>
+            <diffuse>.58 .66 .70 1</diffuse>
+          </material>
+        </visual>
+        <visual name="330ohm_1">
+          <pose>0.766 0.086 0.036 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.065 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.64 .45 .24 1</ambient>
+            <diffuse>.64 .45 .24 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_7_0">
+          <pose>0.766 0.106 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.92 .40 .13 1</ambient>
+            <diffuse>.92 .40 .13 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_7_1">
+          <pose>0.766 0.088 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.92 .40 .13 1</ambient>
+            <diffuse>.92 .40 .13 1</diffuse>
+          </material>
+        </visual>
+        <visual name="band_7_2">
+          <pose>0.766 0.07 0.046 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.008 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .15 .09 1</ambient>
+            <diffuse>.29 .15 .09 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="led_on_128">
+      <static>true</static>
+      <pose>-0.76 0.29 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="lit_lens">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.042</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>1 .80 .075 1</ambient>
+            <diffuse>1 .80 .075 1</diffuse>
+            <emissive>1 .80 .075 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="led_on_64">
+      <static>true</static>
+      <pose>-0.542 0.29 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="lit_lens">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.042</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>1 .80 .075 1</ambient>
+            <diffuse>1 .80 .075 1</diffuse>
+            <emissive>1 .80 .075 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="led_on_32">
+      <static>true</static>
+      <pose>-0.324 0.29 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="lit_lens">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.042</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>1 .80 .075 1</ambient>
+            <diffuse>1 .80 .075 1</diffuse>
+            <emissive>1 .80 .075 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="led_on_16">
+      <static>true</static>
+      <pose>-0.10599999999999998 0.29 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="lit_lens">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.042</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>1 .80 .075 1</ambient>
+            <diffuse>1 .80 .075 1</diffuse>
+            <emissive>1 .80 .075 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="led_on_8">
+      <static>true</static>
+      <pose>0.11199999999999999 0.29 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="lit_lens">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.042</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>1 .80 .075 1</ambient>
+            <diffuse>1 .80 .075 1</diffuse>
+            <emissive>1 .80 .075 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="led_on_4">
+      <static>true</static>
+      <pose>0.33000000000000007 0.29 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="lit_lens">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.042</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>1 .80 .075 1</ambient>
+            <diffuse>1 .80 .075 1</diffuse>
+            <emissive>1 .80 .075 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="led_on_2">
+      <static>true</static>
+      <pose>0.548 0.29 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="lit_lens">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.042</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>1 .80 .075 1</ambient>
+            <diffuse>1 .80 .075 1</diffuse>
+            <emissive>1 .80 .075 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="led_on_1">
+      <static>true</static>
+      <pose>0.766 0.29 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="lit_lens">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.042</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>1 .80 .075 1</ambient>
+            <diffuse>1 .80 .075 1</diffuse>
+            <emissive>1 .80 .075 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="Pico_2">
+      <static>true</static>
+      <pose>-0.43 -0.32 0.02 0 0 0</pose>
+      <link name="body">
+        <visual name="pcb">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.62 0.32 0.021</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.055 .34 .26 1</ambient>
+            <diffuse>.055 .34 .26 1</diffuse>
+          </material>
+        </visual>
+        <visual name="rp2350">
+          <pose>0.065 0.025 0.027 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.105 0.083 0.03</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.025 .033 .042 1</ambient>
+            <diffuse>.025 .033 .042 1</diffuse>
+          </material>
+        </visual>
+        <visual name="usb">
+          <pose>-0.265 0 0.037 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.12 0.05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.65 .70 .75 1</ambient>
+            <diffuse>.65 .70 .75 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_-0.133_0">
+          <pose>-0.235 -0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_-0.133_1">
+          <pose>-0.206 -0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_-0.133_2">
+          <pose>-0.177 -0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_-0.133_3">
+          <pose>-0.14799999999999996 -0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_-0.133_4">
+          <pose>-0.11899999999999998 -0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_-0.133_5">
+          <pose>-0.08999999999999997 -0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_-0.133_6">
+          <pose>-0.06099999999999997 -0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_-0.133_7">
+          <pose>-0.03199999999999997 -0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_-0.133_8">
+          <pose>-0.002999999999999975 -0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_-0.133_9">
+          <pose>0.026000000000000023 -0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_-0.133_10">
+          <pose>0.05500000000000005 -0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_-0.133_11">
+          <pose>0.08400000000000002 -0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_-0.133_12">
+          <pose>0.11300000000000004 -0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_-0.133_13">
+          <pose>0.14200000000000002 -0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_-0.133_14">
+          <pose>0.17100000000000004 -0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_-0.133_15">
+          <pose>0.2 -0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_-0.133_16">
+          <pose>0.22900000000000004 -0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_-0.133_17">
+          <pose>0.25800000000000006 -0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_0.133_0">
+          <pose>-0.235 0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_0.133_1">
+          <pose>-0.206 0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_0.133_2">
+          <pose>-0.177 0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_0.133_3">
+          <pose>-0.14799999999999996 0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_0.133_4">
+          <pose>-0.11899999999999998 0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_0.133_5">
+          <pose>-0.08999999999999997 0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_0.133_6">
+          <pose>-0.06099999999999997 0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_0.133_7">
+          <pose>-0.03199999999999997 0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_0.133_8">
+          <pose>-0.002999999999999975 0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_0.133_9">
+          <pose>0.026000000000000023 0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_0.133_10">
+          <pose>0.05500000000000005 0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_0.133_11">
+          <pose>0.08400000000000002 0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_0.133_12">
+          <pose>0.11300000000000004 0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_0.133_13">
+          <pose>0.14200000000000002 0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_0.133_14">
+          <pose>0.17100000000000004 0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_0.133_15">
+          <pose>0.2 0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_0.133_16">
+          <pose>0.22900000000000004 0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pad_0.133_17">
+          <pose>0.25800000000000006 0.133 0.017 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>.83 .64 .28 1</ambient>
+            <diffuse>.83 .64 .28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="silk_0_0_0">
+          <pose>-0.16 -0.061 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_0_0_1">
+          <pose>-0.151 -0.061 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_0_1_0">
+          <pose>-0.16 -0.06999999999999999 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_0_1_2">
+          <pose>-0.14200000000000002 -0.06999999999999999 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_0_2_0">
+          <pose>-0.16 -0.079 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_0_2_1">
+          <pose>-0.151 -0.079 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_0_3_0">
+          <pose>-0.16 -0.088 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_0_4_0">
+          <pose>-0.16 -0.097 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_1_0_0">
+          <pose>-0.124 -0.061 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_1_0_1">
+          <pose>-0.115 -0.061 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_1_0_2">
+          <pose>-0.10600000000000001 -0.061 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_1_1_1">
+          <pose>-0.115 -0.06999999999999999 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_1_2_1">
+          <pose>-0.115 -0.079 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_1_3_1">
+          <pose>-0.115 -0.088 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_1_4_0">
+          <pose>-0.124 -0.097 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_1_4_1">
+          <pose>-0.115 -0.097 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_1_4_2">
+          <pose>-0.10600000000000001 -0.097 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_2_0_0">
+          <pose>-0.08800000000000001 -0.061 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_2_0_1">
+          <pose>-0.07900000000000001 -0.061 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_2_0_2">
+          <pose>-0.07 -0.061 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_2_1_0">
+          <pose>-0.08800000000000001 -0.06999999999999999 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_2_2_0">
+          <pose>-0.08800000000000001 -0.079 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_2_3_0">
+          <pose>-0.08800000000000001 -0.088 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_2_4_0">
+          <pose>-0.08800000000000001 -0.097 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_2_4_1">
+          <pose>-0.07900000000000001 -0.097 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_2_4_2">
+          <pose>-0.07 -0.097 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_3_0_0">
+          <pose>-0.05200000000000002 -0.061 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_3_0_1">
+          <pose>-0.04300000000000001 -0.061 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_3_0_2">
+          <pose>-0.034 -0.061 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_3_1_0">
+          <pose>-0.05200000000000002 -0.06999999999999999 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_3_1_2">
+          <pose>-0.034 -0.06999999999999999 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_3_2_0">
+          <pose>-0.05200000000000002 -0.079 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_3_2_2">
+          <pose>-0.034 -0.079 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_3_3_0">
+          <pose>-0.05200000000000002 -0.088 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_3_3_2">
+          <pose>-0.034 -0.088 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_3_4_0">
+          <pose>-0.05200000000000002 -0.097 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_3_4_1">
+          <pose>-0.04300000000000001 -0.097 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_3_4_2">
+          <pose>-0.034 -0.097 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_5_0_0">
+          <pose>0.01999999999999999 -0.061 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_5_0_1">
+          <pose>0.02899999999999997 -0.061 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_5_1_2">
+          <pose>0.03799999999999998 -0.06999999999999999 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_5_2_1">
+          <pose>0.02899999999999997 -0.079 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_5_3_0">
+          <pose>0.01999999999999999 -0.088 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_5_4_0">
+          <pose>0.01999999999999999 -0.097 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_5_4_1">
+          <pose>0.02899999999999997 -0.097 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+        <visual name="silk_5_4_2">
+          <pose>0.03799999999999998 -0.097 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.72 .95 .90 1</ambient>
+            <diffuse>.72 .95 .90 1</diffuse>
+            <emissive>.72 .95 .90 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="SSD1306_OLED">
+      <static>true</static>
+      <pose>0.4 -0.33 0.02 0 0 0</pose>
+      <link name="body">
+        <visual name="frame">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.79 0.34 0.032</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.075 .19 .25 1</ambient>
+            <diffuse>.075 .19 .25 1</diffuse>
+          </material>
+        </visual>
+        <visual name="screen">
+          <pose>0 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.74 0.285 0.009</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.015 .031 .052 1</ambient>
+            <diffuse>.015 .031 .052 1</diffuse>
+          </material>
+        </visual>
+        <visual name="dec_0_0_0">
+          <pose>-0.318 0.09 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_0_0_1">
+          <pose>-0.309 0.09 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_0_1_0">
+          <pose>-0.318 0.081 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_0_1_2">
+          <pose>-0.3 0.081 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_0_2_0">
+          <pose>-0.318 0.072 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_0_2_2">
+          <pose>-0.3 0.072 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_0_3_0">
+          <pose>-0.318 0.063 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_0_3_2">
+          <pose>-0.3 0.063 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_0_4_0">
+          <pose>-0.318 0.054 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_0_4_1">
+          <pose>-0.309 0.054 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_1_0_0">
+          <pose>-0.28200000000000003 0.09 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_1_0_1">
+          <pose>-0.273 0.09 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_1_0_2">
+          <pose>-0.264 0.09 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_1_1_0">
+          <pose>-0.28200000000000003 0.081 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_1_2_0">
+          <pose>-0.28200000000000003 0.072 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_1_2_1">
+          <pose>-0.273 0.072 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_1_3_0">
+          <pose>-0.28200000000000003 0.063 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_1_4_0">
+          <pose>-0.28200000000000003 0.054 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_1_4_1">
+          <pose>-0.273 0.054 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_1_4_2">
+          <pose>-0.264 0.054 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_2_0_0">
+          <pose>-0.246 0.09 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_2_0_1">
+          <pose>-0.23700000000000002 0.09 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_2_0_2">
+          <pose>-0.228 0.09 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_2_1_0">
+          <pose>-0.246 0.081 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_2_2_0">
+          <pose>-0.246 0.072 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_2_3_0">
+          <pose>-0.246 0.063 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_2_4_0">
+          <pose>-0.246 0.054 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_2_4_1">
+          <pose>-0.23700000000000002 0.054 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="dec_2_4_2">
+          <pose>-0.228 0.054 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_0_0_0">
+          <pose>-0.318 -0.05 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_0_0_1">
+          <pose>-0.309 -0.05 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_0_1_0">
+          <pose>-0.318 -0.059000000000000004 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_0_1_2">
+          <pose>-0.3 -0.059000000000000004 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_0_2_0">
+          <pose>-0.318 -0.068 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_0_2_1">
+          <pose>-0.309 -0.068 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_0_3_0">
+          <pose>-0.318 -0.077 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_0_3_2">
+          <pose>-0.3 -0.077 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_0_4_0">
+          <pose>-0.318 -0.086 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_0_4_1">
+          <pose>-0.309 -0.086 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_1_0_0">
+          <pose>-0.28200000000000003 -0.05 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_1_0_1">
+          <pose>-0.273 -0.05 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_1_0_2">
+          <pose>-0.264 -0.05 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_1_1_1">
+          <pose>-0.273 -0.059000000000000004 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_1_2_1">
+          <pose>-0.273 -0.068 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_1_3_1">
+          <pose>-0.273 -0.077 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_1_4_0">
+          <pose>-0.28200000000000003 -0.086 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_1_4_1">
+          <pose>-0.273 -0.086 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_1_4_2">
+          <pose>-0.264 -0.086 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_2_0_0">
+          <pose>-0.246 -0.05 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_2_0_2">
+          <pose>-0.228 -0.05 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_2_1_0">
+          <pose>-0.246 -0.059000000000000004 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_2_1_1">
+          <pose>-0.23700000000000002 -0.059000000000000004 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_2_1_2">
+          <pose>-0.228 -0.059000000000000004 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_2_2_0">
+          <pose>-0.246 -0.068 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_2_2_1">
+          <pose>-0.23700000000000002 -0.068 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_2_2_2">
+          <pose>-0.228 -0.068 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_2_3_0">
+          <pose>-0.246 -0.077 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_2_3_1">
+          <pose>-0.23700000000000002 -0.077 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_2_3_2">
+          <pose>-0.228 -0.077 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_2_4_0">
+          <pose>-0.246 -0.086 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+        <visual name="bin_2_4_2">
+          <pose>-0.228 -0.086 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0077399999999999995 0.0077399999999999995 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.29 .82 .88 1</ambient>
+            <diffuse>.29 .82 .88 1</diffuse>
+            <emissive>.29 .82 .88 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dec0_a">
+      <static>true</static>
+      <pose>0.3 -0.21300000000000002 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dec0_b">
+      <static>true</static>
+      <pose>0.317 -0.23500000000000001 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dec0_c">
+      <static>true</static>
+      <pose>0.317 -0.28500000000000003 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dec0_d">
+      <static>true</static>
+      <pose>0.3 -0.307 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dec0_e">
+      <static>true</static>
+      <pose>0.283 -0.28500000000000003 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dec0_f">
+      <static>true</static>
+      <pose>0.283 -0.23500000000000001 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dec0_g">
+      <static>true</static>
+      <pose>0.3 -0.26 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dec1_a">
+      <static>true</static>
+      <pose>0.36 -0.21300000000000002 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dec1_b">
+      <static>true</static>
+      <pose>0.377 -0.23500000000000001 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dec1_c">
+      <static>true</static>
+      <pose>0.377 -0.28500000000000003 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dec1_d">
+      <static>true</static>
+      <pose>0.36 -0.307 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dec1_e">
+      <static>true</static>
+      <pose>0.34299999999999997 -0.28500000000000003 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dec1_f">
+      <static>true</static>
+      <pose>0.34299999999999997 -0.23500000000000001 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dec1_g">
+      <static>true</static>
+      <pose>0.36 -0.26 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dec2_a">
+      <static>true</static>
+      <pose>0.42 -0.21300000000000002 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dec2_b">
+      <static>true</static>
+      <pose>0.437 -0.23500000000000001 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dec2_c">
+      <static>true</static>
+      <pose>0.437 -0.28500000000000003 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dec2_d">
+      <static>true</static>
+      <pose>0.42 -0.307 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dec2_e">
+      <static>true</static>
+      <pose>0.40299999999999997 -0.28500000000000003 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dec2_f">
+      <static>true</static>
+      <pose>0.40299999999999997 -0.23500000000000001 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dec2_g">
+      <static>true</static>
+      <pose>0.42 -0.26 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin0_a">
+      <static>true</static>
+      <pose>0.21 -0.35300000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin0_b">
+      <static>true</static>
+      <pose>0.22699999999999998 -0.375 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin0_c">
+      <static>true</static>
+      <pose>0.22699999999999998 -0.42500000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin0_d">
+      <static>true</static>
+      <pose>0.21 -0.447 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin0_e">
+      <static>true</static>
+      <pose>0.193 -0.42500000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin0_f">
+      <static>true</static>
+      <pose>0.193 -0.375 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin0_g">
+      <static>true</static>
+      <pose>0.21 -0.4 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin1_a">
+      <static>true</static>
+      <pose>0.268 -0.35300000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin1_b">
+      <static>true</static>
+      <pose>0.28500000000000003 -0.375 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin1_c">
+      <static>true</static>
+      <pose>0.28500000000000003 -0.42500000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin1_d">
+      <static>true</static>
+      <pose>0.268 -0.447 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin1_e">
+      <static>true</static>
+      <pose>0.251 -0.42500000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin1_f">
+      <static>true</static>
+      <pose>0.251 -0.375 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin1_g">
+      <static>true</static>
+      <pose>0.268 -0.4 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin2_a">
+      <static>true</static>
+      <pose>0.326 -0.35300000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin2_b">
+      <static>true</static>
+      <pose>0.343 -0.375 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin2_c">
+      <static>true</static>
+      <pose>0.343 -0.42500000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin2_d">
+      <static>true</static>
+      <pose>0.326 -0.447 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin2_e">
+      <static>true</static>
+      <pose>0.309 -0.42500000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin2_f">
+      <static>true</static>
+      <pose>0.309 -0.375 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin2_g">
+      <static>true</static>
+      <pose>0.326 -0.4 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin3_a">
+      <static>true</static>
+      <pose>0.384 -0.35300000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin3_b">
+      <static>true</static>
+      <pose>0.401 -0.375 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin3_c">
+      <static>true</static>
+      <pose>0.401 -0.42500000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin3_d">
+      <static>true</static>
+      <pose>0.384 -0.447 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin3_e">
+      <static>true</static>
+      <pose>0.367 -0.42500000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin3_f">
+      <static>true</static>
+      <pose>0.367 -0.375 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin3_g">
+      <static>true</static>
+      <pose>0.384 -0.4 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin4_a">
+      <static>true</static>
+      <pose>0.442 -0.35300000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin4_b">
+      <static>true</static>
+      <pose>0.459 -0.375 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin4_c">
+      <static>true</static>
+      <pose>0.459 -0.42500000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin4_d">
+      <static>true</static>
+      <pose>0.442 -0.447 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin4_e">
+      <static>true</static>
+      <pose>0.425 -0.42500000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin4_f">
+      <static>true</static>
+      <pose>0.425 -0.375 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin4_g">
+      <static>true</static>
+      <pose>0.442 -0.4 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin5_a">
+      <static>true</static>
+      <pose>0.5 -0.35300000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin5_b">
+      <static>true</static>
+      <pose>0.517 -0.375 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin5_c">
+      <static>true</static>
+      <pose>0.517 -0.42500000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin5_d">
+      <static>true</static>
+      <pose>0.5 -0.447 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin5_e">
+      <static>true</static>
+      <pose>0.483 -0.42500000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin5_f">
+      <static>true</static>
+      <pose>0.483 -0.375 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin5_g">
+      <static>true</static>
+      <pose>0.5 -0.4 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin6_a">
+      <static>true</static>
+      <pose>0.558 -0.35300000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin6_b">
+      <static>true</static>
+      <pose>0.5750000000000001 -0.375 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin6_c">
+      <static>true</static>
+      <pose>0.5750000000000001 -0.42500000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin6_d">
+      <static>true</static>
+      <pose>0.558 -0.447 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin6_e">
+      <static>true</static>
+      <pose>0.541 -0.42500000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin6_f">
+      <static>true</static>
+      <pose>0.541 -0.375 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin6_g">
+      <static>true</static>
+      <pose>0.558 -0.4 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin7_a">
+      <static>true</static>
+      <pose>0.616 -0.35300000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin7_b">
+      <static>true</static>
+      <pose>0.633 -0.375 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin7_c">
+      <static>true</static>
+      <pose>0.633 -0.42500000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin7_d">
+      <static>true</static>
+      <pose>0.616 -0.447 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin7_e">
+      <static>true</static>
+      <pose>0.599 -0.42500000000000004 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin7_f">
+      <static>true</static>
+      <pose>0.599 -0.375 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.039 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bin7_g">
+      <static>true</static>
+      <pose>0.616 -0.4 -0.4 0 0 0</pose>
+      <link name="body">
+        <visual name="pixel">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.028 0.006 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.25 .91 1 1</ambient>
+            <diffuse>.25 .91 1 1</diffuse>
+            <emissive>.25 .91 1 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

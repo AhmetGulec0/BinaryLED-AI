@@ -1,0 +1,15 @@
+{
+  "device_family": "Realtek Microphone Array",
+  "api": "Windows WASAPI",
+  "selection": "by name and API, not stable device number",
+  "rate": "native",
+  "channels": "up to 2",
+  "validation": "first_number_passed_full_suite_partial",
+  "hyperx_allowed": false,
+  "completed": 5,
+  "passed": 2,
+  "raw_matches": 3,
+  "accepted_matches": 2,
+  "samples": 5,
+  "persistent_default": true
+}

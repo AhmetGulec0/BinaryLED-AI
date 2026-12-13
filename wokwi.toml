@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = 'delivery/phase2/BinaryLED-AI.uf2'
+elf = 'delivery/phase2/BinaryLED-AI.elf'

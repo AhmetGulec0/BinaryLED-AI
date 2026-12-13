@@ -1,0 +1,38 @@
+"""Offline PC microphone/WAV recognition; Vosk never runs on the Pico."""
+import json,queue,time,wave,math,array
+from pathlib import Path
+MODEL=Path(__file__).parent/'vosk-model-small-tr-0.3'
+_model=None
+def number_grammar():
+    ones=['','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz']
+    tens=['','on','yirmi','otuz','kırk','elli','altmış','yetmiş','seksen','doksan']
+    phrases=['sıfır','[unk]']
+    for n in range(1,256):
+        h,rem=divmod(n,100);t,u=divmod(rem,10)
+        phrases.append(' '.join(x for x in [('yüz' if h==1 else 'iki yüz' if h==2 else ''),tens[t],ones[u]] if x))
+    return json.dumps(phrases,ensure_ascii=False)
+def recognizer(rate,alternatives=0):
+    global _model
+    from vosk import Model,KaldiRecognizer,SetLogLevel
+    SetLogLevel(-1)
+    if _model is None:
+        if not MODEL.is_dir():raise RuntimeError('Yerel Vosk Türkçe modeli bulunamadı.')
+        _model=Model(str(MODEL))
+    r=KaldiRecognizer(_model,rate,number_grammar());r.SetWords(True)
+    if alternatives:r.SetMaxAlternatives(alternatives)
+    return r
+def decode_pcm(data,rate):
+    primary=recognizer(rate);primary.AcceptWaveform(data);result=json.loads(primary.FinalResult())
+    alternate=recognizer(rate,3);alternate.AcceptWaveform(data);alts=json.loads(alternate.FinalResult()).get('alternatives',[])
+    result['alternatives']=alts
+    if alts:result['confidence']=alts[0].get('confidence',0)
+    return result
+def listen(seconds=6,device=None,on_ready=None,on_level=None,save_path=None,stop_event=None):
+    from capture_native import listen_native
+    return listen_native(seconds,device,on_ready,on_level,save_path,stop_event=stop_event)
+
+def recognize_wav(path):
+    with wave.open(str(path),'rb') as f:
+        if f.getnchannels()!=1 or f.getsampwidth()!=2 or f.getcomptype()!='NONE':
+            raise ValueError('WAV mono, 16-bit PCM olmalı.')
+        return decode_pcm(f.readframes(f.getnframes()),f.getframerate())
