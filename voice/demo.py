@@ -48,22 +48,19 @@ def main():
         except ValueError as ex:info.set(str(ex))
     ttk.Button(box,text='Gönder' if a.gazebo else 'Yazılı girişi çözümle',command=typed).pack(anchor='w')
     if a.gazebo:entry.bind('<Return>',lambda _:typed())
-    devices=[]
-    try:
-        from capture_native import realtek_wasapi_devices
-        devices=[(i,d['name']+' / Windows WASAPI') for i,d in realtek_wasapi_devices()]
-    except Exception as ex:info.set('Mikrofon listelenemedi: '+str(ex))
-    mic=ttk.Combobox(box,state='readonly',values=['Dahili Realtek WASAPI (varsayılan)']+[f'{i}: {name}' for i,name in devices]);mic.current(0);mic.pack(fill='x',pady=8)
+    mic_api=tk.StringVar(value='Dahili Realtek (otomatik)')
+    ttk.Label(box,textvariable=mic_api).pack(anchor='w',pady=8)
     level=tk.DoubleVar(value=0);level_text=tk.StringVar(value='Mikrofon seviyesi: kayıt sırasında ölçülür')
     ttk.Progressbar(box,maximum=60,variable=level).pack(fill='x');ttk.Label(box,textvariable=level_text).pack(anchor='w')
     def record():
         if state['busy'] or state['pending'] is not None:return
-        stop_recording.clear()
+        stop_recording.clear();mic_api.set('Dahili Realtek (otomatik)')
         clear();state['busy']=True;record_button.config(state='disabled');info.set('Vosk yükleniyor; DİNLENİYOR mesajını bekleyin.')
         stop_button.config(state='normal')
         def worker():
             try:
-                raw=listen(on_ready=lambda:q.put(('info','DİNLENİYOR — tek sayı söyleyin. En çok 6 saniye.')),on_level=lambda db:q.put(('level',db)),stop_event=stop_recording)
+                raw=listen(on_ready=lambda:q.put(('info','DİNLENİYOR — tek sayı söyleyin. En çok 6 saniye.')),on_level=lambda db:q.put(('level',db)),stop_event=stop_recording,
+                           on_device=lambda api:q.put(('mic_api',api)))
                 q.put(('recognized',raw))
             except Exception as ex:q.put(('error',str(ex)))
             finally:q.put(('record_done',None))
@@ -145,6 +142,7 @@ def main():
         while not q.empty():
             kind,value=q.get()
             if kind=='info':info.set(value)
+            elif kind=='mic_api':mic_api.set('Dahili Realtek / '+value)
             elif kind=='level':level.set(max(0,min(60,value+60)));level_text.set(f'Mikrofon RMS: {value:.1f} dBFS'+(' — çok düşük' if value < -50 else ''))
             elif kind=='error':clear();info.set(value)
             elif kind=='record_done':

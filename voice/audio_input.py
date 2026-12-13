@@ -1,6 +1,9 @@
 """Offline PC microphone/WAV recognition; Vosk never runs on the Pico."""
 import json,queue,time,wave,math,array
 from pathlib import Path
+from contextlib import contextmanager
+import ctypes
+import sys
 MODEL=Path(__file__).parent/'vosk-model-small-tr-0.3'
 _model=None
 def number_grammar():
@@ -27,9 +30,26 @@ def decode_pcm(data,rate):
     result['alternatives']=alts
     if alts:result['confidence']=alts[0].get('confidence',0)
     return result
-def listen(seconds=6,device=None,on_ready=None,on_level=None,save_path=None,stop_event=None):
-    from capture_native import listen_native
-    return listen_native(seconds,device,on_ready,on_level,save_path,stop_event=stop_event)
+@contextmanager
+def audio_thread_com():
+    if sys.platform!='win32':
+        yield
+        return
+    ole32=ctypes.windll.ole32
+    result=ole32.CoInitializeEx(None,0)  # Multi-threaded apartment.
+    if result not in (0,1) and result & 0xffffffff != 0x80010106:
+        raise RuntimeError(f'Ses iş parçacığı COM başlatma hatası: 0x{result & 0xffffffff:08X}')
+    try:
+        yield
+    finally:
+        if result in (0,1):
+            ole32.CoUninitialize()
+
+def listen(seconds=6,device=None,on_ready=None,on_level=None,save_path=None,stop_event=None,on_device=None):
+    # PortAudio first loads on the recording thread, after COM initialization.
+    with audio_thread_com():
+        from capture_native import listen_native
+        return listen_native(seconds,device,on_ready,on_level,save_path,stop_event=stop_event,on_device=on_device)
 
 def recognize_wav(path):
     with wave.open(str(path),'rb') as f:

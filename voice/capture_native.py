@@ -1,13 +1,13 @@
-"""Realtek WASAPI native capture, bounded gain, and a single PCM16 quantization."""
+"""Realtek native capture, bounded gain, and a single PCM16 quantization."""
 import array,json,math,queue,time,wave
 from contextlib import contextmanager
 from pathlib import Path
 import sounddevice as sd
 ROOT=Path(__file__).resolve().parents[1]
-def realtek_wasapi_devices():
+def realtek_devices(host_name):
     matches=[]
     for host,api in enumerate(sd.query_hostapis()):
-        if api['name']!='Windows WASAPI':
+        if api['name']!=host_name:
             continue
         for index in api['devices']:
             info=dict(sd.query_devices(index))
@@ -16,6 +16,9 @@ def realtek_wasapi_devices():
                     and 'realtek' in name and ('array' in name or 'dizisi' in name)):
                 matches.append((index,info))
     return matches
+
+def realtek_wasapi_devices():
+    return realtek_devices("Windows WASAPI")
 
 def choose_realtek():
     matches=realtek_wasapi_devices()
@@ -27,37 +30,43 @@ def open_realtek_stream(device=None,callback=None):
     wanted=choose_realtek()
     if device is not None and device!=wanted:
         raise ValueError('Seçilen indeks güncel Realtek WASAPI mikrofonuna ait değil.')
-    info=dict(sd.query_devices(wanted))
-    host=sd.query_hostapis(info['hostapi'])['name']
-    if host!='Windows WASAPI' or info['max_input_channels']<1 or info['default_samplerate']<=0:
-        raise RuntimeError('Realtek WASAPI giriş bilgileri geçersiz.')
-    last_error=None
-    for channels in range(min(2,info['max_input_channels']),0,-1):
-        params=dict(device=wanted,channels=channels,dtype='float32',
-                    samplerate=info['default_samplerate'],
-                    extra_settings=sd.WasapiSettings(exclusive=False,auto_convert=False))
-        try:
-            sd.check_input_settings(**params)
-            stream=sd.RawInputStream(callback=callback,**params)
-        except sd.PortAudioError as exc:
-            last_error=exc
+    wasapi_info=dict(sd.query_devices(wanted))
+    candidates=[(wanted,wasapi_info)]
+    directsound=[(index,info) for index,info in realtek_devices('Windows DirectSound')
+                 if info['name'].casefold()==wasapi_info['name'].casefold()]
+    if len(directsound)==1:
+        candidates.extend(directsound)
+    errors=[]
+    for index,info in candidates:
+        host=sd.query_hostapis(info['hostapi'])['name']
+        rate=info['default_samplerate']
+        if rate<=0:
+            errors.append(f'{host}: geçersiz doğal örnekleme hızı')
             continue
-        try:
-            stream.start()
-        except sd.PortAudioError as exc:
-            stream.close(ignore_errors=False)
-            last_error=exc
-            continue
-        break
-    else:
-        raise RuntimeError(f'Realtek WASAPI paylaşımlı modda açılamadı: {last_error}') from last_error
-    try:
-        yield stream,info
-    finally:
-        try:
-            stream.stop(ignore_errors=False)
-        finally:
-            stream.close(ignore_errors=False)
+        for channels in range(min(2,info['max_input_channels']),0,-1):
+            params=dict(device=index,channels=channels,dtype='float32',samplerate=rate)
+            if host=='Windows WASAPI':
+                params['extra_settings']=sd.WasapiSettings(exclusive=False,auto_convert=False)
+            stream=None
+            try:
+                sd.check_input_settings(**params)
+                stream=sd.RawInputStream(callback=callback,**params)
+                stream.start()
+            except sd.PortAudioError as exc:
+                if stream is not None:
+                    stream.close(ignore_errors=False)
+                errors.append(f'{host} ({channels} kanal): {exc}')
+                continue
+            try:
+                yield stream,info
+            finally:
+                try:
+                    stream.stop(ignore_errors=False)
+                finally:
+                    stream.close(ignore_errors=False)
+            return
+    raise RuntimeError('Realtek mikrofonu açılamadı. '+' / '.join(errors))
+
 def stats(samples):
     rms=math.sqrt(sum(x*x for x in samples)/max(1,len(samples)))
     return {'rms':rms,'rms_dbfs':20*math.log10(max(rms,1e-10)),'peak':max(map(abs,samples),default=0),'clipping_samples':sum(abs(x)>=.999 for x in samples)}
@@ -80,7 +89,7 @@ def resample(samples,source,target=16000):
     return out
 def wav(path,pcm,rate,channels):
     with wave.open(str(path),'wb') as f:f.setnchannels(channels);f.setsampwidth(2);f.setframerate(rate);f.writeframes(pcm)
-def listen_native(seconds=6,device=None,on_ready=None,on_level=None,save_path=None,stop_event=None):
+def listen_native(seconds=6,device=None,on_ready=None,on_level=None,save_path=None,stop_event=None,on_device=None):
     from audio_input import recognizer,decode_pcm
     recognizer(16000)
     if stop_event is not None and stop_event.is_set():
@@ -93,6 +102,7 @@ def listen_native(seconds=6,device=None,on_ready=None,on_level=None,save_path=No
         actual=stream.samplerate
         rate=int(actual)
         channels=stream.channels
+        if on_device:on_device(sd.query_hostapis(info['hostapi'])['name'])
         if on_ready:on_ready()
         deadline=time.monotonic()+seconds;chunks=[]
         while time.monotonic()<deadline and (stop_event is None or not stop_event.is_set()):
