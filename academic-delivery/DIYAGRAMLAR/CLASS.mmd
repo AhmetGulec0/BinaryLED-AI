@@ -1,0 +1,33 @@
+classDiagram
+class DemoController {
+ number
+ pending
+ candidate()
+ send()
+}
+class AudioInput {
+ listen_native()
+ decode_pcm()
+}
+class NumberParser {
+ parse_number()
+ select_recognition()
+}
+class SerialTransport {
+ connect()
+ write()
+ reader()
+}
+class TinyRuntime {
+ INT8_weights
+ generate()
+}
+class OutputDriver {
+ LEDs
+ SSD1306
+}
+DemoController --> AudioInput
+DemoController --> NumberParser
+DemoController --> SerialTransport
+SerialTransport --> TinyRuntime
+TinyRuntime --> OutputDriver

@@ -1,0 +1,12 @@
+flowchart TD
+ A[Giriş al] --> B{0-255 ve güven denetimi}
+ B -->|Belirsiz| C[Yeniden kayıt veya manuel düzeltme]
+ C --> B
+ B -->|Geçerli| D[Ondalık adayı göster]
+ D --> E{Kullanıcı onayı}
+ E -->|Hayır| D
+ E -->|Evet| F[Yalnız ondalık sayıyı aktar]
+ F --> G[TinyStories autoregressive inference]
+ G --> H{Geçerli sekiz bit mi?}
+ H -->|Hayır| I[LED kapat ve hata bildir]
+ H -->|Evet| J[Model çıktısını LED ve OLED'e uygula]

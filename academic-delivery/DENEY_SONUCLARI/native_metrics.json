@@ -1,0 +1,26 @@
+{
+  "environment": "native C++ x86_64 WSL CPU, NOT Pico 2",
+  "samples": 256,
+  "exact_accuracy": 1.0,
+  "bit_accuracy_invalid_as_zero": 1.0,
+  "invalid_rate": 0.0,
+  "pytorch_int8_dequantized_output_agreement": 1.0,
+  "single_request_ms": {
+    "mean": 2.439663671875,
+    "min": 2.0579,
+    "max": 3.4056
+  },
+  "rejected_python_inputs": [
+    "-1",
+    "256",
+    "999",
+    "1.5",
+    "abc",
+    "",
+    "0x10",
+    "1e2",
+    "12x",
+    "0000",
+    "+1"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "environment": {
+    "torch": "2.7.1+cpu",
+    "device": "WSL Ubuntu CPU",
+    "threads": 4
+  },
+  "decoding": "full-vocabulary greedy autoregressive, EOS required, max_new_tokens=12, no binary fallback",
+  "before": {
+    "samples": 71,
+    "exact_accuracy": 0.0,
+    "bit_accuracy_invalid_as_zero": 0.0,
+    "invalid_rate": 1.0,
+    "batch_evaluation_seconds": 0.20895473799464526
+  },
+  "after_unseen_test": {
+    "samples": 71,
+    "exact_accuracy": 0.07042253521126761,
+    "bit_accuracy_invalid_as_zero": 0.704225352112676,
+    "invalid_rate": 0.0,
+    "batch_evaluation_seconds": 0.14996249599789735
+  },
+  "validation": {
+    "samples": 79,
+    "exact_accuracy": 0.08860759493670886,
+    "bit_accuracy_invalid_as_zero": 0.7721518987341772,
+    "invalid_rate": 0.0,
+    "batch_evaluation_seconds": 0.15574088799621677
+  },
+  "deployment_seen_all256": {
+    "samples": 612,
+    "exact_accuracy": 1.0,
+    "bit_accuracy_invalid_as_zero": 1.0,
+    "invalid_rate": 0.0,
+    "batch_evaluation_seconds": 1.0917675359960413
+  },
+  "single_request_ms": {
+    "mean": 15.09092599953874,
+    "min": 12.032002996420488,
+    "max": 23.547775999759324,
+    "samples": 20
+  },
+  "checkpoint_bytes": {
+    "generalization": 1059401,
+    "deployment": 1059189
+  }
+}

@@ -1,0 +1,12 @@
+flowchart LR
+ N0["Bilgisayar<br/>Realtek / yazılı giriş"]
+ N1["Vosk ve Türkçe çözümleyici<br/>Ondalık aday + kullanıcı onayı"]
+ N2["Aktarım<br/>USB / Wokwi manuel"]
+ N3["Pico 2 firmware<br/>TinyStories INT8"]
+ N4["Çıktı doğrulama<br/>8 adet 0 veya 1"]
+ N5["8 LED ve OLED<br/>Geçersiz çıktıda LED kapalı"]
+ N0 --> N1
+ N1 --> N2
+ N3 --> N4
+ N4 --> N5
+ N2 --> N3

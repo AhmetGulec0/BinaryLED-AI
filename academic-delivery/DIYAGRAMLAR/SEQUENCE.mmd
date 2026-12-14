@@ -1,0 +1,17 @@
+sequenceDiagram
+ participant K as Kullanıcı
+ participant A as Bilgisayar uygulaması
+ participant F as Pico 2 firmware
+ participant L as LED ve OLED
+ K->>A: Ses veya yazılı sayı
+ A-->>K: Tanınan metin ve ondalık aday
+ K->>A: Düzelt / onayla
+ A->>F: Yalnızca ondalık sayı + LF
+ F->>F: TinyStories autoregressive inference
+ alt Geçerli 8 bit
+ F->>L: Model çıktısını uygula
+ F-->>A: Gerçek seri yanıt
+ else Geçersiz giriş / çıktı
+ F->>L: LED kapat
+ F-->>A: Hata
+ end

@@ -1,0 +1,4 @@
+{"number":0,"bits":"00000000","inference_us":2889,"led_readback":"00000000","oled_verified":true}
+{"number": 15, "bits": "00001111", "inference_us": 3287, "led_readback": "00001111", "oled_verified": true}
+{"number": 170, "bits": "10101010", "inference_us": 4881, "led_readback": "10101010", "oled_verified": true}
+{"number": 255, "bits": "11111111", "inference_us": 2750, "led_readback": "11111111", "oled_verified": true}

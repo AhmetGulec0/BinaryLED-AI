@@ -1,0 +1,115 @@
+{
+  "target": "RP2350 ARM Cortex-M33 / PICO_BOARD=pico2",
+  "sdk": "2.3.1",
+  "flash_bytes": 312620,
+  "static_sram_bytes_including_padding": 53968,
+  "minimum_heap_bytes": 2048,
+  "core0_stack_reserved_bytes": 2048,
+  "static_plus_min_heap_stack_bytes": 58064,
+  "model_weight_symbols_in_flash": 84,
+  "acceptance": [
+    {
+      "number": 15,
+      "model": "00001111",
+      "led_gpio_readback": "00001111",
+      "oled_text": "SAYI: 15 | BIN: 00001111",
+      "oled_ack": "ACK",
+      "inference_us": 433176,
+      "passed": true
+    },
+    {
+      "number": 0,
+      "model": "00000000",
+      "led_gpio_readback": "00000000",
+      "oled_text": "SAYI: 0 | BIN: 00000000",
+      "oled_ack": "ACK",
+      "inference_us": 403695,
+      "passed": true
+    },
+    {
+      "number": 1,
+      "model": "00000001",
+      "led_gpio_readback": "00000001",
+      "oled_text": "SAYI: 1 | BIN: 00000001",
+      "oled_ack": "ACK",
+      "inference_us": 403696,
+      "passed": true
+    },
+    {
+      "number": 5,
+      "model": "00000101",
+      "led_gpio_readback": "00000101",
+      "oled_text": "SAYI: 5 | BIN: 00000101",
+      "oled_ack": "ACK",
+      "inference_us": 403696,
+      "passed": true
+    },
+    {
+      "number": 10,
+      "model": "00001010",
+      "led_gpio_readback": "00001010",
+      "oled_text": "SAYI: 10 | BIN: 00001010",
+      "oled_ack": "ACK",
+      "inference_us": 433178,
+      "passed": true
+    },
+    {
+      "number": 42,
+      "model": "00101010",
+      "led_gpio_readback": "00101010",
+      "oled_text": "SAYI: 42 | BIN: 00101010",
+      "oled_ack": "ACK",
+      "inference_us": 433183,
+      "passed": true
+    },
+    {
+      "number": 127,
+      "model": "01111111",
+      "led_gpio_readback": "01111111",
+      "oled_text": "SAYI: 127 | BIN: 01111111",
+      "oled_ack": "ACK",
+      "inference_us": 462744,
+      "passed": true
+    },
+    {
+      "number": 128,
+      "model": "10000000",
+      "led_gpio_readback": "10000000",
+      "oled_text": "SAYI: 128 | BIN: 10000000",
+      "oled_ack": "ACK",
+      "inference_us": 462737,
+      "passed": true
+    },
+    {
+      "number": 170,
+      "model": "10101010",
+      "led_gpio_readback": "10101010",
+      "oled_text": "SAYI: 170 | BIN: 10101010",
+      "oled_ack": "ACK",
+      "inference_us": 462746,
+      "passed": true
+    },
+    {
+      "number": 255,
+      "model": "11111111",
+      "led_gpio_readback": "11111111",
+      "oled_text": "SAYI: 255 | BIN: 11111111",
+      "oled_ack": "ACK",
+      "inference_us": 462741,
+      "passed": true
+    }
+  ],
+  "invalid_inputs": [
+    "-1",
+    "256",
+    "",
+    "abc"
+  ],
+  "invalid_passed": 4,
+  "inference_mean_ms": 436.1592,
+  "inference_min_ms": 403.695,
+  "inference_max_ms": 462.746,
+  "timing_environment": "Wokwi RP2350 emulated firmware clock; NOT physical board or host CPU benchmark",
+  "exhaustive_256_run": false,
+  "physical_board_tested": false
+}
